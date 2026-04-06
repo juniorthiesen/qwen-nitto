@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quarter Mile Drag Racing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        #game-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+        
+        #canvas-container {
+            width: 100%;
+            height: 100%;
+        }
+        
+        #ui-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        #dashboard {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(180deg, rgba(20,20,20,0.9) 0%, rgba(10,10,10,0.95) 100%);
+            border: 2px solid #ff6600;
+            border-radius: 15px;
+            padding: 20px 40px;
+            color: #fff;
+            text-align: center;
+            min-width: 600px;
+        }
+        
+        .dash-row {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .gauge {
+            text-align: center;
+        }
+        
+        .gauge-label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+        }
+        
+        .gauge-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #ff6600;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .gear-display {
+            background: #111;
+            border: 3px solid #ff6600;
+            border-radius: 10px;
+            padding: 15px 30px;
+            margin: 0 20px;
+        }
+        
+        .gear-value {
+            font-size: 48px;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        #throttle-bar {
+            width: 100%;
+            height: 20px;
+            background: #222;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        #throttle-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00ff00, #ffff00, #ff0000);
+            transition: width 0.1s;
+        }
+        
+        #info-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.8);
+            border: 2px solid #ff6600;
+            border-radius: 10px;
+            padding: 15px;
+            color: #fff;
+            font-size: 14px;
+        }
+        
+        #info-panel h3 {
+            color: #ff6600;
+            margin-bottom: 10px;
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            min-width: 200px;
+        }
+        
+        #message-area {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 0 20px #ff6600;
+        }
+        
+        #message-area h1 {
+            font-size: 72px;
+            margin-bottom: 20px;
+        }
+        
+        #message-area p {
+            font-size: 24px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        #controls-hint {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.8);
+            border: 2px solid #ff6600;
+            border-radius: 10px;
+            padding: 15px;
+            color: #fff;
+            font-size: 12px;
+        }
+        
+        #controls-hint h4 {
+            color: #ff6600;
+            margin-bottom: 10px;
+        }
+        
+        .key {
+            display: inline-block;
+            background: #333;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin: 2px;
+            border: 1px solid #555;
+        }
+        
+        #christmas-tree {
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tree-light {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #333;
+            border: 3px solid #555;
+        }
+        
+        .tree-light.yellow { background: #ffff00; box-shadow: 0 0 30px #ffff00; }
+        .tree-light.green { background: #00ff00; box-shadow: 0 0 30px #00ff00; }
+        .tree-light.red { background: #ff0000; box-shadow: 0 0 30px #ff0000; }
+        
+        #reaction-time {
+            position: absolute;
+            top: 250px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            color: #00ff00;
+            font-weight: bold;
+            text-shadow: 0 0 10px #00ff00;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <div id="canvas-container"></div>
+        
+        <div id="ui-overlay">
+            <div id="info-panel">
+                <h3>RACE STATS</h3>
+                <div class="stat-row">
+                    <span>Distance:</span>
+                    <span id="stat-distance">0.00 ft</span>
+                </div>
+                <div class="stat-row">
+                    <span>Elapsed Time:</span>
+                    <span id="stat-et">0.000 s</span>
+                </div>
+                <div class="stat-row">
+                    <span>Best ET:</span>
+                    <span id="stat-best-et">--</span>
+                </div>
+                <div class="stat-row">
+                    <span>Top Speed:</span>
+                    <span id="stat-top-speed">0 mph</span>
+                </div>
+            </div>
+            
+            <div id="controls-hint">
+                <h4>CONTROLS</h4>
+                <div><span class="key">W</span> / <span class="key">↑</span> Throttle</div>
+                <div><span class="key">S</span> / <span class="key">↓</span> Brake</div>
+                <div><span class="key">Shift</span> Upshift</div>
+                <div><span class="key">Ctrl</span> Downshift</div>
+                <div><span class="key">N</span> Neutral</div>
+                <div><span class="key">R</span> Restart</div>
+            </div>
+            
+            <div id="christmas-tree">
+                <div class="tree-light" id="light-prestage"></div>
+                <div class="tree-light" id="light-stage"></div>
+                <div class="tree-light" id="light-amber1"></div>
+                <div class="tree-light" id="light-amber2"></div>
+                <div class="tree-light" id="light-amber3"></div>
+                <div class="tree-light" id="light-green"></div>
+                <div class="tree-light" id="light-red"></div>
+            </div>
+            
+            <div id="reaction-time" class="hidden"></div>
+            
+            <div id="message-area">
+                <h1 id="main-message">DRAG RACING</h1>
+                <p id="sub-message">Press R to Start Race</p>
+            </div>
+            
+            <div id="dashboard">
+                <div class="dash-row">
+                    <div class="gauge">
+                        <div class="gauge-label">Speed</div>
+                        <div class="gauge-value"><span id="speed-value">0</span> <span style="font-size:18px;">MPH</span></div>
+                    </div>
+                    
+                    <div class="gear-display">
+                        <div class="gauge-label">Gear</div>
+                        <div class="gear-value" id="gear-value">N</div>
+                    </div>
+                    
+                    <div class="gauge">
+                        <div class="gauge-label">RPM</div>
+                        <div class="gauge-value"><span id="rpm-value">0</span></div>
+                    </div>
+                </div>
+                
+                <div class="dash-row">
+                    <div class="gauge" style="flex:1;">
+                        <div class="gauge-label">Throttle</div>
+                        <div id="throttle-bar">
+                            <div id="throttle-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    
+    <script type="module" src="game.js"></script>
+</body>
+</html>

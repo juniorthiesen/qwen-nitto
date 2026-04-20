@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   DLY Design System - Design Tokens
+   Brand: DLY - Lingeries e Moda Praia
+   ======================================== */
+
+@layer base {
+  :root {
+    /* === BASE COLORS === */
+    --background: 350 20% 97%;
+    --foreground: 348 10% 18%;
+
+    /* === CARD === */
+    --card: 0 0% 100%;
+    --card-foreground: 348 10% 18%;
+
+    /* === POPOVER / DROPDOWN / TOOLTIP === */
+    --popover: 0 0% 100%;
+    --popover-foreground: 348 10% 18%;
+
+    /* === PRIMARY (DLY Rose #E85D75) === */
+    --primary: 350 80% 64%;
+    --primary-foreground: 0 0% 100%;
+
+    /* === SECONDARY === */
+    --secondary: 340 15% 92%;
+    --secondary-foreground: 348 10% 18%;
+
+    /* === MUTED === */
+    --muted: 340 10% 94%;
+    --muted-foreground: 340 8% 45%;
+
+    /* === ACCENT === */
+    --accent: 350 70% 85%;
+    --accent-foreground: 348 10% 18%;
+
+    /* === DESTRUCTIVE === */
+    --destructive: 355 65% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* === BORDERS & INPUTS === */
+    --border: 340 12% 88%;
+    --input: 340 12% 82%;
+    --ring: 350 80% 64%;
+
+    /* === BORDER RADIUS === */
+    --radius: 0.75rem;
+
+    /* === CHART COLORS === */
+    --chart-1: 350 80% 64%;
+    --chart-2: 180 70% 50%;
+    --chart-3: 280 60% 55%;
+    --chart-4: 40 90% 60%;
+    --chart-5: 20 80% 55%;
+
+    /* === SIDEBAR === */
+    --sidebar: 340 15% 96%;
+    --sidebar-foreground: 348 10% 18%;
+    --sidebar-primary: 350 80% 64%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 350 70% 85%;
+    --sidebar-accent-foreground: 348 10% 18%;
+    --sidebar-border: 340 12% 88%;
+    --sidebar-ring: 350 80% 64%;
+
+    /* === CUSTOM SEMANTIC COLORS === */
+    --success: 160 100% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 40 90% 60%;
+    --warning-foreground: 348 10% 18%;
+    --info: 210 90% 46%;
+    --info-foreground: 0 0% 100%;
+
+    /* === DLY BRAND COLORS (RGB for reference) === */
+    --dly-rose: 232, 93, 117;
+    --dly-rose-dark: 196, 69, 94;
+    --dly-rose-light: 248, 180, 196;
+    --warm-sand: 249, 247, 246;
+  }
+
+  .dark {
+    /* === DARK MODE INVERTED VALUES === */
+    --background: 340 15% 10%;
+    --foreground: 340 10% 90%;
+
+    --card: 340 15% 12%;
+    --card-foreground: 340 10% 90%;
+
+    --popover: 340 15% 12%;
+    --popover-foreground: 340 10% 90%;
+
+    --primary: 350 80% 64%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 340 10% 20%;
+    --secondary-foreground: 340 10% 90%;
+
+    --muted: 340 10% 18%;
+    --muted-foreground: 340 8% 65%;
+
+    --accent: 350 60% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 355 65% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 340 10% 22%;
+    --input: 340 10% 25%;
+    --ring: 350 80% 64%;
+
+    --sidebar: 340 15% 12%;
+    --sidebar-foreground: 340 10% 90%;
+    --sidebar-primary: 350 80% 64%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 350 60% 45%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 340 10% 22%;
+    --sidebar-ring: 350 80% 64%;
+
+    --success: 160 80% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 40 90% 60%;
+    --warning-foreground: 348 10% 10%;
+    --info: 210 80% 55%;
+    --info-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+  }
+
+  .font-accent {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Custom scrollbar */
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: var(--radius);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground));
+    border-radius: var(--radius);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--foreground));
+  }
+}

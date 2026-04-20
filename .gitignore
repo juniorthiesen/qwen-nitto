@@ -1,1 +1,57 @@
-Nothing should be ignored in this case, as only source files (.js and .html) were added without any build artifacts, dependencies, or temporary files.
+```
+# Dependencies
+node_modules/
+.yarn/
+npm-debug.log*
+$RECYCLE.BIN/
+
+# Build outputs
+.next/
+dist/
+build/
+coverage/
+.nyc_output/
+.jest/
+
+# Environment variables
+.env*
+!.env.example
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+.directory
+*.nib
+
+# Logs
+*.log
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+
+# Temporary folders
+tmp/
+temp/
+
+# Compiled JavaScript
+*.min.js
+*.bundle.js
+
+# TypeScript
+*.tsbuildinfo
+```
